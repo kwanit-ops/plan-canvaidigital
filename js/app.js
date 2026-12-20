@@ -35,25 +35,27 @@
 
   function renderCoverSlide(slide) {
     return `
-      <section class="cover-bg relative flex h-full w-full flex-col justify-between gap-[clamp(10px,1.5vh,20px)] overflow-hidden px-[clamp(24px,4vw,56px)] py-[clamp(16px,2.4vh,40px)] text-white">
-        <div class="pointer-events-none absolute -right-[12%] -top-[20%] aspect-square w-[44%] rounded-full bg-[radial-gradient(circle,rgba(0,196,204,0.4)_0%,transparent_68%)] blur-[4px]"></div>
-        <div class="pointer-events-none absolute -bottom-[24%] -left-[10%] aspect-square w-[40%] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.34)_0%,transparent_70%)] blur-[4px]"></div>
-        <div class="pointer-events-none absolute -right-[8%] -top-[12%] aspect-square w-[54%] rounded-full border border-white/10 shadow-[inset_0_0_0_42px_rgba(255,255,255,0.02)]"></div>
-        <div class="cover-grid-pattern pointer-events-none absolute inset-0 opacity-30"></div>
+      <section class="cover-bg relative flex h-full w-full flex-col justify-between gap-[clamp(8px,1.4vh,20px)] overflow-y-auto overflow-x-hidden px-[clamp(16px,4vw,56px)] py-[clamp(12px,2.2vh,40px)] text-white">
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div class="absolute -right-[12%] -top-[20%] aspect-square w-[44%] rounded-full bg-[radial-gradient(circle,rgba(0,196,204,0.4)_0%,transparent_68%)] blur-[4px]"></div>
+          <div class="absolute -bottom-[24%] -left-[10%] aspect-square w-[40%] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.34)_0%,transparent_70%)] blur-[4px]"></div>
+          <div class="absolute -right-[8%] -top-[12%] aspect-square w-[54%] rounded-full border border-white/10 shadow-[inset_0_0_0_42px_rgba(255,255,255,0.02)]"></div>
+          <div class="cover-grid-pattern absolute inset-0 opacity-30"></div>
+        </div>
 
-        <header class="relative z-[2] flex shrink-0 flex-nowrap items-center justify-between gap-3">
-          <div class="inline-flex min-w-0 items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-[clamp(11.5px,0.95vw,15px)] font-medium text-white backdrop-blur-md">
+        <header class="relative z-[2] flex shrink-0 flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-3">
+          <div class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[clamp(11px,0.95vw,15px)] font-medium text-white backdrop-blur-md sm:px-3.5 sm:py-1.5">
             <span class="h-2 w-2 shrink-0 rounded-full bg-teal-300 shadow-[0_0_12px_#5eead4]"></span>
-            <span class="truncate">វគ្គសិក្សាបច្ចេកវិទ្យាឌីជីថល និងបញ្ញាសិប្បនិម្មិត</span>
+            <span>វគ្គសិក្សាបច្ចេកវិទ្យាឌីជីថល និងបញ្ញាសិប្បនិម្មិត</span>
           </div>
-          <span class="shrink-0 whitespace-nowrap rounded-full border border-white/20 bg-slate-900/35 px-3.5 py-1.5 text-[clamp(11px,0.9vw,14px)] font-medium text-sky-100">
+          <span class="shrink-0 whitespace-nowrap rounded-full border border-white/20 bg-slate-900/35 px-3 py-1 text-[clamp(10.5px,0.9vw,14px)] font-medium text-sky-100 sm:px-3.5 sm:py-1.5">
             ${COURSE_META.taskLabel}
           </span>
         </header>
 
         <div class="relative z-[2] m-auto flex min-h-0 max-w-[min(860px,100%)] flex-col items-center justify-center text-center">
-          <div class="mb-[clamp(12px,1.6vh,20px)] flex flex-col items-center gap-[clamp(12px,1.6vh,20px)]">
-            <div class="relative h-[clamp(78px,6.8vw,114px)] w-[clamp(78px,6.8vw,114px)] shrink-0 drop-shadow-[0_14px_32px_rgba(0,196,204,0.42)]" aria-label="Canva Logo">
+          <div class="mb-[clamp(10px,1.5vh,20px)] flex flex-col items-center gap-[clamp(10px,1.5vh,20px)]">
+            <div class="relative h-[clamp(64px,6.8vw,114px)] w-[clamp(64px,6.8vw,114px)] shrink-0 drop-shadow-[0_14px_32px_rgba(0,196,204,0.42)]" aria-label="Canva Logo">
               <svg class="block h-full w-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Canva">
                 <defs>
                   <linearGradient id="canvaBrandGrad" x1="12%" y1="12%" x2="88%" y2="88%">
@@ -82,13 +84,13 @@
               <span class="mb-1.5 inline-flex items-center gap-1.5 text-[clamp(12.5px,1.05vw,16px)] font-medium text-cyan-200">
                 &#10022; ឯកសារបង្រៀនឌីជីថលជាភាសាខ្មែរ
               </span>
-              <h1 class="text-[clamp(38px,4.8vw,76px)] font-bold leading-[1.08] tracking-tight drop-shadow-[0_8px_28px_rgba(15,23,42,0.28)]">
+              <h1 class="text-[clamp(32px,4.8vw,76px)] font-bold leading-[1.08] tracking-tight drop-shadow-[0_8px_28px_rgba(15,23,42,0.28)]">
                 Canva <span class="cover-title-ai">Digital AI</span>
               </h1>
             </div>
           </div>
 
-          <p class="mb-[clamp(16px,2.2vh,26px)] max-w-[min(740px,100%)] text-[clamp(14px,1.3vw,21px)] font-normal leading-[1.7] text-white/90">
+          <p class="mb-[clamp(12px,2vh,26px)] max-w-[min(740px,100%)] text-[clamp(13.5px,1.3vw,21px)] font-normal leading-[1.65] text-white/90">
             ${slide.subtitle}
           </p>
 
@@ -199,11 +201,11 @@
       <section class="flex h-full w-full flex-col bg-slate-50">
         ${renderSlideHeader(slide)}
 
-        <div class="flex min-h-0 flex-1 flex-col justify-between gap-[clamp(12px,1.5vh,20px)] overflow-y-auto bg-gradient-to-b from-slate-50 to-indigo-50 px-[clamp(22px,2.8vw,38px)] py-[clamp(16px,2vw,28px)]">
-          <div class="grid min-h-0 flex-1 grid-cols-1 gap-[clamp(10px,1.3vw,18px)] md:grid-cols-2">
+        <div class="flex min-h-0 flex-1 flex-col gap-[clamp(12px,1.5vh,20px)] overflow-y-auto bg-gradient-to-b from-slate-50 to-indigo-50 px-[clamp(16px,2.8vw,38px)] py-[clamp(14px,2vw,28px)] md:justify-between">
+          <div class="grid shrink-0 grid-cols-1 gap-[clamp(10px,1.3vw,18px)] md:min-h-0 md:flex-1 md:grid-cols-2">
             ${cardsHtml}
           </div>
-          <footer class="flex shrink-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[clamp(12px,0.95vw,14px)] text-slate-600">
+          <footer class="flex shrink-0 flex-col items-start justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[clamp(12px,0.95vw,14px)] text-slate-600 sm:flex-row sm:items-center sm:gap-3">
             <span>រូបភាពមេរៀនសរុប <strong>1.png – 39.png</strong> (រួមទាំង <strong>7.1.png</strong>) • <strong>៤២ ស្លាយ</strong></span>
             <strong>ចុចលើមេរៀនណាមួយដើម្បីបើកផ្ទាល់ &#8594;</strong>
           </footer>
@@ -452,21 +454,28 @@
     return Boolean(document.fullscreenElement) || document.body.classList.contains('slide-only');
   }
 
+  function isTouchEnvironment() {
+    return window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  }
+
   function showPresentToast() {
     clearTimeout(toastTimer);
+    presentToast.textContent = isTouchEnvironment()
+      ? 'បង្ហាញតែស្លាយពេញផ្ទៃ • ប៉ះផ្នែកខាងក្រោមដើម្បីបង្ហាញរបារបញ្ជា'
+      : 'បង្ហាញតែស្លាយពេញអេក្រង់ • រំកិល Mouse ទៅក្រោមដើម្បីបង្ហាញប៊ូតុង • ចុច Esc ឬ H ដើម្បីចាកចេញ';
     presentToast.classList.add('show');
     toastTimer = setTimeout(() => {
       presentToast.classList.remove('show');
     }, 2600);
   }
 
-  function wakeDockTemporarily() {
+  function wakeDockTemporarily(durationMs = 1800) {
     if (!isPresentationActive()) return;
     document.body.classList.add('dock-awake');
     clearTimeout(dockIdleTimer);
     dockIdleTimer = setTimeout(() => {
       document.body.classList.remove('dock-awake');
-    }, 1800);
+    }, durationMs);
   }
 
   function syncPresentationButtons() {
@@ -495,7 +504,11 @@
     document.body.classList.toggle('slide-only', next);
     document.body.classList.remove('dock-awake');
     syncPresentationButtons();
-    if (next) showPresentToast();
+    if (next) {
+      slideOnlyBtn.blur();
+      fullscreenBtn.blur();
+      showPresentToast();
+    }
   }
 
   function toggleFullscreen() {
@@ -578,6 +591,8 @@
     document.body.classList.remove('dock-awake');
     syncPresentationButtons();
     if (document.fullscreenElement) {
+      slideOnlyBtn.blur();
+      fullscreenBtn.blur();
       showPresentToast();
     }
   });
@@ -588,6 +603,41 @@
       wakeDockTemporarily();
     }
   });
+
+  document.addEventListener('touchstart', (e) => {
+    if (!isPresentationActive() || !e.touches.length) return;
+    if (e.touches[0].clientY >= window.innerHeight - 130) {
+      wakeDockTemporarily(3200);
+    }
+  }, { passive: true });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchTracking = false;
+
+  stageEl.addEventListener('touchstart', (e) => {
+    if (
+      e.touches.length !== 1 ||
+      overviewDrawer.classList.contains('open') ||
+      lightbox.classList.contains('open')
+    ) {
+      touchTracking = false;
+      return;
+    }
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchTracking = true;
+  }, { passive: true });
+
+  stageEl.addEventListener('touchend', (e) => {
+    if (!touchTracking || !e.changedTouches.length) return;
+    touchTracking = false;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+    }
+  }, { passive: true });
 
   document.addEventListener('keydown', (e) => {
     if (lightbox.classList.contains('open')) {

@@ -36,6 +36,7 @@ body.slide-only .slide-stage,
 :fullscreen .slide-stage {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   max-width: none;
   aspect-ratio: auto;
   border-radius: 0;
@@ -52,11 +53,18 @@ body.slide-only .control-dock,
 
 body.slide-only.dock-awake .control-dock,
 :fullscreen body.dock-awake .control-dock,
-.control-dock:hover,
-.control-dock:focus-within {
+.control-dock:has(:focus-visible) {
   opacity: 1 !important;
   pointer-events: auto !important;
   transform: translate(-50%, 0) !important;
+}
+
+@media (hover: hover) {
+  .control-dock:hover {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, 0) !important;
+  }
 }
 
 .present-toast.show {

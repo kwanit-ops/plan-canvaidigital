@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="w-full h-full overflow-hidden font-sans text-[#13192b]">
-  <div class="deck-shell relative flex h-screen w-screen flex-col items-center justify-center">
+  <div class="deck-shell relative flex h-screen h-[100dvh] w-screen flex-col items-center justify-center">
     <div class="flex h-full w-full items-center justify-center">
       <main
         id="slideStage"
@@ -37,7 +37,7 @@
 
   <div
     id="presentToast"
-    class="present-toast pointer-events-none fixed left-1/2 top-4 z-[60] -translate-x-1/2 -translate-y-3 whitespace-nowrap rounded-full border border-white/15 bg-slate-900/90 px-4 py-2 text-[13px] font-medium text-slate-50 opacity-0 shadow-xl backdrop-blur-md transition-all duration-200"
+    class="present-toast pointer-events-none fixed left-1/2 top-4 z-[60] w-fit max-w-[calc(100vw-24px)] -translate-x-1/2 -translate-y-3 rounded-2xl border border-white/15 bg-slate-900/90 px-4 py-2 text-center text-[12.5px] sm:text-[13px] font-medium leading-snug text-slate-50 opacity-0 shadow-xl backdrop-blur-md transition-all duration-200"
     role="status"
     aria-live="off"
   >
@@ -54,7 +54,7 @@
       type="button"
       title="ស្លាយមុន (ArrowLeft)"
       aria-label="ស្លាយមុន"
-      class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 sm:px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:bg-white/12 hover:text-white active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35"
+      class="inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 sm:px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:bg-white/12 hover:text-white active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35"
     >
       <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m15 18-6-6 6-6" />
@@ -67,7 +67,7 @@
       type="button"
       title="ចុចដើម្បីបើកបញ្ជីស្លាយ (G)"
       aria-label="លេខស្លាយ និងបើកបញ្ជីស្លាយ"
-      class="shrink-0 whitespace-nowrap rounded-full bg-white/[0.08] px-2.5 py-1 text-[13px] font-semibold tabular-nums text-slate-100 transition hover:bg-white/15 active:scale-[0.97]"
+      class="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-full bg-white/[0.08] px-2.5 py-1 text-[13px] font-semibold tabular-nums text-slate-100 transition hover:bg-white/15 active:scale-[0.97]"
     >1 / 42</button>
 
     <div
@@ -78,7 +78,7 @@
       aria-valuemin="1"
       aria-valuemax="42"
       aria-valuenow="1"
-      class="dock-progress group relative hidden h-7 w-24 shrink-0 cursor-pointer select-none items-center px-1 sm:flex md:w-32 lg:w-48"
+      class="dock-progress group relative hidden h-8 w-24 shrink-0 cursor-pointer select-none items-center px-1 sm:flex md:w-32 lg:w-48"
     >
       <div class="relative h-1.5 w-full rounded-full bg-white/15">
         <div
@@ -100,7 +100,7 @@
       type="button"
       title="ស្លាយបន្ទាប់ (ArrowRight / Space)"
       aria-label="ស្លាយបន្ទាប់"
-      class="canva-gradient inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 sm:px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(125,42,232,0.38)] transition hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35"
+      class="canva-gradient inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 sm:px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(125,42,232,0.38)] transition hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35"
     >
       <span>បន្ទាប់</span>
       <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -115,7 +115,7 @@
       type="button"
       title="បញ្ជីស្លាយទាំងអស់ (G)"
       aria-label="បញ្ជីស្លាយ"
-      class="dock-tool-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 sm:px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:bg-white/12 hover:text-white active:scale-[0.97]"
+      class="dock-tool-btn inline-flex min-h-[36px] min-w-[34px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 sm:px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:bg-white/12 hover:text-white active:scale-[0.97]"
     >
       <svg class="h-4 w-4 shrink-0 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -131,7 +131,7 @@
       type="button"
       title="បង្ហាញតែស្លាយពេញផ្ទៃ (H)"
       aria-label="បង្ហាញតែស្លាយ"
-      class="dock-tool-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 md:px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:bg-white/12 hover:text-white active:scale-[0.97]"
+      class="dock-tool-btn inline-flex min-h-[36px] min-w-[34px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 md:px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:bg-white/12 hover:text-white active:scale-[0.97]"
     >
       <svg class="h-4 w-4 shrink-0 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="4" width="18" height="14" rx="2" />
@@ -146,7 +146,7 @@
       type="button"
       title="បង្ហាញតែស្លាយពេញអេក្រង់ (F)"
       aria-label="ពេញអេក្រង់"
-      class="dock-tool-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 sm:px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:bg-white/12 hover:text-white active:scale-[0.97]"
+      class="dock-tool-btn inline-flex min-h-[36px] min-w-[34px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 sm:px-3 py-1.5 text-[13px] font-medium text-slate-200 transition hover:bg-white/12 hover:text-white active:scale-[0.97]"
     >
       <svg class="h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M8 3H5a2 2 0 0 0-2 2v3" />
@@ -189,13 +189,13 @@
     aria-modal="true"
     aria-label="ពង្រីករូបភាព"
   >
-    <img id="lightboxImg" src="" alt="" class="max-h-[84vh] max-w-[94vw] rounded-xl bg-white object-contain shadow-[0_20px_60px_rgba(0,0,0,0.7)]" />
-    <div class="flex items-center gap-3.5 text-sm text-slate-200">
-      <span id="lightboxCaption"></span>
+    <img id="lightboxImg" src="" alt="" class="max-h-[80vh] max-w-[94vw] rounded-xl bg-white object-contain shadow-[0_20px_60px_rgba(0,0,0,0.7)]" />
+    <div class="flex max-w-[94vw] flex-col items-center gap-2.5 text-center text-sm text-slate-200 sm:flex-row sm:gap-3.5 sm:text-left">
+      <span id="lightboxCaption" class="leading-relaxed"></span>
       <button
         id="closeLightboxBtn"
         type="button"
-        class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-slate-50 transition hover:bg-white/20"
+        class="inline-flex min-h-[38px] shrink-0 items-center whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[13px] font-medium text-slate-50 transition hover:bg-white/20"
       >
         បិទរូបភាព (Esc)
       </button>

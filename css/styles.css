@@ -1,0 +1,314 @@
+:root {
+  --font-khmer: 'Kantumruy Pro', 'Khmer OS Siemreap', 'Noto Sans Khmer', sans-serif;
+  --canva-gradient: linear-gradient(135deg, #7d2ae8 0%, #3b82f6 52%, #00c4cc 100%);
+}
+
+html,
+body {
+  font-family: var(--font-khmer);
+  background: radial-gradient(circle at top right, #1e1b4b 0%, #0b1020 55%, #070b14 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.canva-gradient {
+  background: var(--canva-gradient);
+}
+
+/* 16:9 Responsive Stage & Slide-Only Fullscreen Modes */
+.deck-shell {
+  padding: 8px 14px 64px;
+  transition: padding 0.2s ease;
+}
+
+.slide-stage {
+  width: min(100%, calc((100vh - 76px) * 16 / 9));
+  max-width: 1840px;
+  aspect-ratio: 16 / 9;
+  transition: border-radius 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+body.slide-only .deck-shell,
+:fullscreen .deck-shell {
+  padding: 0;
+}
+
+body.slide-only .slide-stage,
+:fullscreen .slide-stage {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+body.slide-only .control-dock,
+:fullscreen .control-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+}
+
+body.slide-only.dock-awake .control-dock,
+:fullscreen body.dock-awake .control-dock,
+.control-dock:hover,
+.control-dock:focus-within {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, 0) !important;
+}
+
+.present-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Cover Slide Backgrounds */
+.cover-bg {
+  background:
+    radial-gradient(circle at 14% 22%, rgba(0, 196, 204, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 86% 78%, rgba(236, 72, 153, 0.22) 0%, transparent 42%),
+    linear-gradient(132deg, #16093b 0%, #3b1785 36%, #1d4ed8 74%, #00b4cc 100%);
+}
+
+.cover-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.cover-title-ai {
+  background: linear-gradient(95deg, #67e8f9 0%, #e0f2fe 45%, #f0abfc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lesson Inline Highlights & Interactive Focus Steps */
+.ui-badge {
+  display: inline-block;
+  background: rgba(37, 99, 235, 0.09);
+  color: #1d4ed8;
+  border-radius: 5px;
+  padding: 0 6px;
+  font-size: 0.94em;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0 2px;
+}
+
+.ui-badge--violet {
+  background: rgba(125, 42, 232, 0.1);
+  color: #6d28d9;
+}
+
+.step-content strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.focus-step {
+  transition: background-color 0.18s ease;
+}
+
+.focus-step:hover {
+  background: rgba(125, 42, 232, 0.045);
+}
+
+.focus-step.is-focused {
+  background: rgba(125, 42, 232, 0.09);
+}
+
+/* State-Driven Controls, Modals & Slide Transitions */
+.dock-progress-fill {
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dock-progress:hover .dock-tooltip,
+.dock-progress.is-scrubbing .dock-tooltip {
+  opacity: 1;
+}
+
+.dock-tool-btn.is-active {
+  background: rgba(0, 196, 204, 0.18);
+  color: #67e8f9;
+  box-shadow: inset 0 0 0 1px rgba(0, 196, 204, 0.38);
+}
+
+.drawer-backdrop.open,
+.lightbox.open {
+  display: flex;
+}
+
+.drawer-backdrop.open > div {
+  animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lightbox.open img {
+  animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.overview-card.active {
+  border-color: #00c4cc;
+  background: rgba(0, 196, 204, 0.14);
+}
+
+.slide-layer {
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.slide-layer.slide-exiting {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.slide-layer.slide-entering {
+  position: relative;
+  z-index: 2;
+}
+
+.slide-layer.enter-right {
+  animation: slideEnterRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-layer.enter-left {
+  animation: slideEnterLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-layer.exit-left {
+  animation: slideExitLeft 0.34s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.slide-layer.exit-right {
+  animation: slideExitRight 0.34s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.slide-entering .media-slot {
+  animation: mediaPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+}
+
+.slide-entering .focus-step,
+.slide-entering .toc-card {
+  animation: itemLiftIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 42ms + 60ms) backwards;
+}
+
+@keyframes slideEnterRight {
+  from {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slideEnterLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slideExitLeft {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes slideExitRight {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes mediaPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes itemLiftIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-layer,
+  .slide-entering .media-slot,
+  .slide-entering .focus-step,
+  .slide-entering .toc-card,
+  .drawer-backdrop.open > div,
+  .lightbox.open img {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .media-slot {
+    container-type: size;
+  }
+
+  .media-fit-img {
+    max-width: calc(100cqw - 28px);
+    max-height: calc(100cqh - 68px);
+    width: auto;
+    height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .deck-shell {
+    padding: 8px 8px 70px;
+  }
+
+  .slide-stage {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .lesson-body {
+    overflow-y: auto;
+  }
+}
